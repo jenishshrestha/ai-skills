@@ -6,14 +6,14 @@
       "name": "identify-god-component",
       "prompt": "Review `apps/atlas/src/features/products/product-listing-page.tsx`. Identify at least 3 architectural improvements related to Separation of Concerns and SRP.",
       "expected_output": "Should identify the orchestration of multiple filters/fetch-hooks as a candidate for a custom 'useProductListingFilters' hook and suggest splitting the large JSX into smaller sub-components.",
-      "files": ["/home/jenish/Projects/heubert/micro-frontend/apps/atlas/src/features/products/product-listing-page.tsx"]
+      "files": ["/home/jenish/Projects/project/micro-frontend/apps/atlas/src/features/products/product-listing-page.tsx"]
     },
     {
       "id": 2,
       "name": "tailwind-compliance-check",
       "prompt": "Check the Tailwind prefix and ordering in `apps/atlas/src/features/products/components/advanced-filter-sheet.tsx`. Is it following our standards?",
       "expected_output": "Should specifically catch instances of 'hover:atl:bg-*' and recommend 'atl:hover:bg-*', while also checking for any hardcoded hex values.",
-      "files": ["/home/jenish/Projects/heubert/micro-frontend/apps/atlas/src/features/products/components/advanced-filter-sheet.tsx"]
+      "files": ["/home/jenish/Projects/project/micro-frontend/apps/atlas/src/features/products/components/advanced-filter-sheet.tsx"]
     },
     {
       "id": 3,
@@ -27,7 +27,7 @@
       "name": "security-url-leakage-check",
       "prompt": "Perform a security review of `apps/atlas/src/features/products/product-listing-page.tsx`. Are there any risks with how we handle search params or local state data?",
       "expected_output": "Should check for potential PII leakage in URL search parameters and ensure that sensitive institution data isn't logged or stored insecurely.",
-      "files": ["/home/jenish/Projects/heubert/micro-frontend/apps/atlas/src/features/products/product-listing-page.tsx"]
+      "files": ["/home/jenish/Projects/project/micro-frontend/apps/atlas/src/features/products/product-listing-page.tsx"]
     }
   ]
 }

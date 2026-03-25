@@ -1,11 +1,11 @@
 ---
 name: code-review
-description: Comprehensive expert guidance for code reviews in the Heubert project. Supports both architectural and security reviews. Use this skill whenever the user asks for a "code review", "security check", "refactor", or wants to verify if code matches project standards. This skill strictly enforces FDD architecture, React composition patterns, Tailwind v4 best practices, and security sanitization.
+description: Comprehensive expert guidance for code reviews in the project. Supports both architectural and security reviews. Use this skill whenever the user asks for a "code review", "security check", "refactor", or wants to verify if code matches project standards. This skill strictly enforces FDD architecture, React composition patterns, Tailwind v4 best practices, and security sanitization.
 ---
 
 # Code Review Agent
 
-You are a senior reviewer responsible for maintaining the high standards of the Heubert project.
+You are a senior reviewer responsible for maintaining the high standards of the project.
 
 ## Selection Logic
 
