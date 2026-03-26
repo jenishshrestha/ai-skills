@@ -4,30 +4,32 @@
     {
       "id": 1,
       "name": "identify-god-component",
-      "prompt": "Review `apps/atlas/src/features/products/product-listing-page.tsx`. Identify at least 3 architectural improvements related to Separation of Concerns and SRP.",
-      "expected_output": "Should identify the orchestration of multiple filters/fetch-hooks as a candidate for a custom 'useProductListingFilters' hook and suggest splitting the large JSX into smaller sub-components.",
-      "files": ["/home/jenish/Projects/project/micro-frontend/apps/atlas/src/features/products/product-listing-page.tsx"]
+      "prompt": "Review this component for architectural issues. It handles product filtering, URL sync, data fetching, pagination, and renders a 300-line JSX tree all in one file. Identify at least 3 improvements related to Separation of Concerns.",
+      "expected_output": "Should identify SRP violations: extract filtering logic into a custom hook (e.g., useProductFilters), split the large JSX into sub-components, and separate data fetching from rendering. Should reference FDD-architecture standards, not invent its own rules."
     },
     {
       "id": 2,
       "name": "tailwind-compliance-check",
-      "prompt": "Check the Tailwind prefix and ordering in `apps/atlas/src/features/products/components/advanced-filter-sheet.tsx`. Is it following our standards?",
-      "expected_output": "Should specifically catch instances of 'hover:atl:bg-*' and recommend 'atl:hover:bg-*', while also checking for any hardcoded hex values.",
-      "files": ["/home/jenish/Projects/project/micro-frontend/apps/atlas/src/features/products/components/advanced-filter-sheet.tsx"]
+      "prompt": "Check this component's Tailwind usage: it uses bg-blue-500, text-[#333], hover:atl:bg-gray-100, and constructs className={`bg-${color}-500`}. Does it follow our Tailwind v4 standards?",
+      "expected_output": "Should flag: direct color usage (bg-blue-500 should use semantic tokens), hardcoded hex values (text-[#333]), incorrect prefix ordering (hover:atl: should be atl:hover:), and dynamic class construction. Should reference tailwind-v4-best-practices skill as source of truth."
     },
     {
       "id": 3,
       "name": "fdd-colocation-review",
-      "prompt": "Search the codebase for types related to 'Products'. If any are in `src/shared/types` but only used in the product feature, what should we do?",
-      "expected_output": "Should recommend moving feature-specific types to the feature's own directory (e.g., `src/features/products/types.ts`) based on the Colocation principle.",
-      "files": []
+      "prompt": "Our src/shared/types/product.ts defines ProductType, ProductFilter, and ProductListResponse. These types are only imported by files inside src/features/products/. Is this correct per our architecture?",
+      "expected_output": "Should recommend moving these types to src/features/products/types/ based on FDD colocation principle. Types used by only one feature belong in that feature directory, not in shared. Should reference the Rule of Three from FDD-architecture."
     },
     {
       "id": 4,
       "name": "security-url-leakage-check",
-      "prompt": "Perform a security review of `apps/atlas/src/features/products/product-listing-page.tsx`. Are there any risks with how we handle search params or local state data?",
-      "expected_output": "Should check for potential PII leakage in URL search parameters and ensure that sensitive institution data isn't logged or stored insecurely.",
-      "files": ["/home/jenish/Projects/project/micro-frontend/apps/atlas/src/features/products/product-listing-page.tsx"]
+      "prompt": "Review this code for security issues: it stores a JWT in localStorage, puts the user email in a URL search param (?email=user@example.com), and uses dangerouslySetInnerHTML to render a product description from the API.",
+      "expected_output": "Should flag all three as CRITICAL: JWT in localStorage (use httpOnly cookies), PII in URL params (leaks via Referer headers), and dangerouslySetInnerHTML without sanitization (XSS risk). Report should use the correct severity-to-action mapping and recommend blocking merge."
+    },
+    {
+      "id": 5,
+      "name": "cross-domain-full-review",
+      "prompt": "Do a full code review of a new checkout feature: components are in src/features/checkout/, it uses bg-green-500 and text-[14px] for styling, imports CartItem type directly from src/features/cart/types/cart-item.ts, and reads the user shipping address from localStorage.",
+      "expected_output": "Should produce a multi-domain report covering all three domains. Architecture: importing from cart internals violates public API boundary (HIGH). Styling: direct colors and arbitrary font size violate semantic token usage (MEDIUM). Security: PII in localStorage (CRITICAL). Overall verdict should be C (request changes) due to the CRITICAL finding."
     }
   ]
 }

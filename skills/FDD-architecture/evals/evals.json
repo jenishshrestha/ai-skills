@@ -1,0 +1,35 @@
+{
+  "skill_name": "FDD-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "name": "scaffold-new-feature",
+      "prompt": "Create a new 'notifications' feature for our React app. It needs a NotificationList component, a useNotifications hook for fetching, and a Notification type.",
+      "expected_output": "Should create src/features/notifications/ with components/, hooks/, types/ subdirectories, an index.ts with public exports, kebab-case file names, and relative imports within the feature."
+    },
+    {
+      "id": 2,
+      "name": "fix-cross-feature-import",
+      "prompt": "My dashboard component imports useAuth directly from src/features/auth/hooks/use-auth.ts. Is this correct?",
+      "expected_output": "Should flag this as a public API boundary violation. The correct import is from '@/features/auth' (the index.ts). Should explain why: encapsulation, refactorability, and discoverability."
+    },
+    {
+      "id": 3,
+      "name": "shared-promotion-decision",
+      "prompt": "I have a DatePicker component in src/features/scheduling/components/date-picker.tsx. The invoicing feature also needs it. Should I move it to shared?",
+      "expected_output": "Should advise against moving to shared — only 2 features use it, which is below the Rule of Three threshold. Recommend keeping it in scheduling and importing via scheduling's public API, or duplicating if the features might diverge."
+    },
+    {
+      "id": 4,
+      "name": "god-component-refactor",
+      "prompt": "My ProductListingPage component has 250 lines: it manages filter state, syncs URL params, fetches products, handles pagination, and renders a complex table with inline editing. How should I refactor?",
+      "expected_output": "Should recommend hook extraction (useProductFilters, useProductList), splitting into sub-components (FilterBar, ProductTable, Pagination), and applying KISS/SRP principles. Should keep everything co-located within the products feature."
+    },
+    {
+      "id": 5,
+      "name": "composition-over-config",
+      "prompt": "My Card component has these props: showHeader, showFooter, isCollapsible, hasBorder, hasHoverEffect, variant, size, padding, headerAction, footerAction, onCollapse. Is this OK?",
+      "expected_output": "Should flag this as a configuration overload (10+ props) and recommend refactoring to a compound component pattern: Card, Card.Header, Card.Content, Card.Footer. Should reference the Composition over Configuration principle."
+    }
+  ]
+}
