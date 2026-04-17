@@ -69,13 +69,13 @@ Avoid hidden side-effects in `useEffect`. Prefer explicit event handlers and sta
 ```tsx
 // ❌ Hidden side-effect — runs on every query change
 useEffect(() => {
-  trackAnalytics('search', { query });
+  trackAnalytics("search", { query });
 }, [query]);
 
 // ✅ Explicit — fires on user action
 const handleSearch = (query: string) => {
   setQuery(query);
-  trackAnalytics('search', { query });
+  trackAnalytics("search", { query });
 };
 ```
 
@@ -110,42 +110,49 @@ Every feature exports through `index.ts`. Never import from a feature's internal
 
 ```typescript
 // src/features/auth/index.ts
-export { LoginForm } from './components/login-form';
-export { useAuth } from './hooks/use-auth';
-export type { AuthUser, AuthState } from './types';
+export { LoginForm } from "./components/login-form";
+export { useAuth } from "./hooks/use-auth";
+export type { AuthUser, AuthState } from "./types";
 
 // ❌ Importing from internals
-import { LoginButton } from '@/features/auth/components/login-button';
+import { LoginButton } from "@/features/auth/components/login-button";
 
 // ✅ Importing from public API
-import { LoginButton } from '@/features/auth';
+import { LoginButton } from "@/features/auth";
 ```
 
 ### 3. Import Conventions (HIGH)
 
 **Within a feature** — relative paths:
+
 ```typescript
-import { useAuth } from '../hooks/use-auth';
+import { useAuth } from "../hooks/use-auth";
 ```
 
 **Between features** — aliases through public API:
+
 ```typescript
-import { useAuth } from '@/features/auth';
+import { useAuth } from "@/features/auth";
 ```
 
 **Types** — always use `import type`:
+
 ```typescript
-import type { User } from './types';
+import type { User } from "./types";
 ```
 
 ### 4. Naming Conventions (MEDIUM)
 
-Kebab-case for all files and folders. Named imports only (no `import *`).
+| Kind                           | Convention                      | Example                                     |
+| ------------------------------ | ------------------------------- | ------------------------------------------- |
+| Component files (`.tsx`)       | **PascalCase**                  | `ProductCard.tsx`, `DataTable.tsx`          |
+| Hook files (`.ts`)             | **camelCase** with `use` prefix | `useDataTable.ts`, `useUserProfile.ts`      |
+| Type files                     | **kebab-case** + `.types.ts`    | `product.types.ts`, `user-profile.types.ts` |
+| Schema files                   | **kebab-case** + `.schema.ts`   | `auth.schema.ts`, `product.schema.ts`       |
+| Folders                        | **kebab-case**                  | `user-profile/`, `data-table/`              |
+| Utilities / lib / api / config | **kebab-case**                  | `fetch-users.ts`, `utils.ts`                |
 
-```
-✅ src/features/user-profile/profile-card.tsx
-❌ src/features/UserProfile/ProfileCard.tsx
-```
+Named imports only — no `import *`. See [rules/naming-consistency.md](./rules/naming-consistency.md) for details and edge cases.
 
 ### 5. Shared Infrastructure (MEDIUM)
 
@@ -158,6 +165,7 @@ Kebab-case for all files and folders. Named imports only (no `import *`).
 ### 6. Hook Extraction
 
 Extract business logic from components when:
+
 - Component has 5+ lines of non-rendering logic
 - Logic could be reused within the feature
 - You need to test logic independently
@@ -184,17 +192,17 @@ function ProfileCard() {
 
 For detailed explanations, examples, and edge cases, read the relevant rule file from `rules/`. Load only what you need:
 
-| Rule File | Load When |
-|-----------|-----------|
-| `locality-co-location.md` | Creating a new feature, deciding where a file belongs |
-| `locality-depth.md` | Feature folder is getting deep, need to restructure |
-| `api-boundary.md` | Setting up `index.ts` exports, reviewing cross-feature imports |
-| `intra-feature-imports.md` | Deciding between relative vs absolute import path |
-| `naming-consistency.md` | Naming a new file or folder |
-| `named-imports.md` | Import style questions, barrel file setup |
-| `shared-global-move.md` | Deciding whether to promote code to shared |
-| `shared-component-organization.md` | Organizing `src/shared/components/` subdirectories |
-| `hook-extraction.md` | Extracting logic from a complex component |
+| Rule File                          | Load When                                                      |
+| ---------------------------------- | -------------------------------------------------------------- |
+| `locality-co-location.md`          | Creating a new feature, deciding where a file belongs          |
+| `locality-depth.md`                | Feature folder is getting deep, need to restructure            |
+| `api-boundary.md`                  | Setting up `index.ts` exports, reviewing cross-feature imports |
+| `intra-feature-imports.md`         | Deciding between relative vs absolute import path              |
+| `naming-consistency.md`            | Naming a new file or folder                                    |
+| `named-imports.md`                 | Import style questions, barrel file setup                      |
+| `shared-global-move.md`            | Deciding whether to promote code to shared                     |
+| `shared-component-organization.md` | Organizing `src/shared/components/` subdirectories             |
+| `hook-extraction.md`               | Extracting logic from a complex component                      |
 
 ## Tooling
 
@@ -204,9 +212,9 @@ For detailed explanations, examples, and edge cases, read the relevant rule file
 export default defineConfig({
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@/features': path.resolve(__dirname, './src/features'),
-      '@/shared': path.resolve(__dirname, './src/shared'),
+      "@": path.resolve(__dirname, "./src"),
+      "@/features": path.resolve(__dirname, "./src/features"),
+      "@/shared": path.resolve(__dirname, "./src/shared"),
     },
   },
 });
@@ -232,12 +240,17 @@ export default defineConfig({
 ```json
 {
   "rules": {
-    "no-restricted-imports": ["error", {
-      "patterns": [{
-        "group": ["@/features/*/components/*", "@/features/*/hooks/*"],
-        "message": "Import from feature's public API (index.ts) only"
-      }]
-    }]
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@/features/*/components/*", "@/features/*/hooks/*"],
+            "message": "Import from feature's public API (index.ts) only"
+          }
+        ]
+      }
+    ]
   }
 }
 ```
@@ -246,8 +259,8 @@ export default defineConfig({
 
 ```typescript
 const dashboardRoute = createRoute({
-  path: '/dashboard',
-  component: () => import('@/features/dashboard').then(m => m.DashboardPage),
+  path: "/dashboard",
+  component: () => import("@/features/dashboard").then((m) => m.DashboardPage),
 });
 ```
 
